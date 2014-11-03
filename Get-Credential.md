@@ -1,6 +1,3 @@
-Get-Credential
-==============
-
 NAME
 
     Get-CumulusCredential
