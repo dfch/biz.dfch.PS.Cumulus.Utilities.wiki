@@ -108,6 +108,6 @@ FUNCTIONS
 
 [[Set-HealthCheck]]
 
-[[Set-IaasGroup]]
+[[Set-IaasGroup]] Creates or updates an IaasGroup.
 
 [[Set-KeyNameValue]]
