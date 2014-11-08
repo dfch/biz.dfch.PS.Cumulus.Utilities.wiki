@@ -80,6 +80,12 @@ To retrieve the version of the module you can issue a command like this (after t
 	-----  -----  -----  --------
 	1      0      0      20141031
 
+Most of the Cmdlet have a common set of input parameters that can optionally be specified:
+
+[[CommonParameter:-Svc]]
+
+[[CommonParameter:-As]]
+
 ALIASES
 
 [[Connect-Cumulus|Enter-Server]] Performs a login to a Cumulus server.
