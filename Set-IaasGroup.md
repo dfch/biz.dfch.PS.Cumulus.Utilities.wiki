@@ -178,6 +178,8 @@ NOTES
 
         Requires module 'biz.dfch.PS.System.Logging'.
 
+EXAMPLES
+
     -------------------------- EXAMPLE 1 --------------------------
 
     C:\PS>Create or update a vCenter type IaasGroup (default) with name "Cluster01" by specifying vCenter, Datastore, Cluster. All networks
@@ -189,8 +191,6 @@ NOTES
     @("vMotion","Management","Console") -ExcludedDatastores @("local")
 
 
-
-EXAMPLES
 
     -------------------------- EXAMPLE 2 --------------------------
 
