@@ -29,4 +29,4 @@ Function        [Set-CumulusIaasGroup]
 
 Function        [Set-CumulusKeyNameValue]
 
-Function        [Set-IaasGroup](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Set-IaasGroup)
+Function        [Set-CumulusIaasGroup](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Set-IaasGroup)
