@@ -102,24 +102,24 @@ FUNCTIONS
 
 [[Enter-Server]] Performs a login to a Cumulus server.
 
-[[Get-Credential]]
+[[Get-Credential]] Retrieves a credential from the application ManagementCredentials with optional decryption of the password.
 
-[[Get-DispatchItem]]
+[[Get-DispatchItem]] Retrieves a dispatch item in a synchronised manner and assigns it to the caller.
 
-[[Get-File]]
+[[Get-File]] Retrieves a file from the application file repository.
 
-[[Get-HealthCheck]]
+[[Get-HealthCheck]] Gets a health check entry.
 
-[[Get-KeyNameValue]]
+[[Get-KeyNameValue]] Retrieves an existing knv entry with filter options for k, n and v.
 
-[[Remove-File]]
+[[Remove-File]] Removes a file from the application file repository.
 
-[[Remove-KeyNameValue]]
+[[Remove-KeyNameValue]] Removes an existing knv entry.
 
-[[Set-File]]
+[[Set-File]] Creates or updates a file in the application file repository.
 
-[[Set-HealthCheck]]
+[[Set-HealthCheck]] Sets the status of a health check entry.
 
 [[Set-IaasGroup]] Creates or updates an IaasGroup.
 
-[[Set-KeyNameValue]]
+[[Set-KeyNameValue]] Creates or updates a new KNV entry.
