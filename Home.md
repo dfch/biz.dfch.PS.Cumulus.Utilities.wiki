@@ -6,32 +6,32 @@ For a list of required modules you can check the 'RequiredModules' key in the [m
 
 ALIASES
 
-[Connect-Cumulus](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Enter-Server) Performs a login to a Cumulus server.
+[Connect-Cumulus](Enter-Server) Performs a login to a Cumulus server.
 
-[Enter-Cumulus](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Enter-Server) Performs a login to a Cumulus server.
+[Enter-Cumulus](Enter-Server) Performs a login to a Cumulus server.
 
 FUNCTION
 
-[Enter-CumulusServer](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Enter-Server) Performs a login to a Cumulus server.
+[Enter-CumulusServer](Enter-Server) Performs a login to a Cumulus server.
 
-[Get-CumulusCredential](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Get-Credential)
+[Get-CumulusCredential](Get-Credential)
 
-[Get-CumulusDispatchItem](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Get-DispatchItem)
+[Get-CumulusDispatchItem](Get-DispatchItem)
 
-[Get-CumulusFile](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Get-File)
+[Get-CumulusFile](Get-File)
 
-[Get-CumulusHealthCheck](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Get-HealthCheck)
+[Get-CumulusHealthCheck](Get-HealthCheck)
 
-[Get-CumulusKeyNameValue](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Get-KeyNameValue)
+[Get-CumulusKeyNameValue](Get-KeyNameValue)
 
-[Remove-CumulusFile](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Remove-File)
+[Remove-CumulusFile](Remove-File)
 
-[Remove-CumulusKeyNameValue](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Remove-KeyNameValue)
+[Remove-CumulusKeyNameValue](Remove-KeyNameValue)
 
-[Set-CumulusFile](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Set-File)
+[Set-CumulusFile](Set-File)
 
-[Set-CumulusHealthCheck](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Set-HealthCheck)
+[Set-CumulusHealthCheck](Set-HealthCheck)
 
-[Set-CumulusIaasGroup](../Set-IaasGroup)
+[Set-CumulusIaasGroup](Set-IaasGroup)
 
-[Set-CumulusKeyNameValue](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Set-KeyNameValue)
+[Set-CumulusKeyNameValue](Set-KeyNameValue)
