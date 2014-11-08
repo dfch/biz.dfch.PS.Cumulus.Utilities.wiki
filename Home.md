@@ -1,8 +1,84 @@
 DESCRIPTION
 
-The following lists the Cmdlets contained in this module. The "DefaultCommandPrefix" for this module is "Cumulus" (which you can change in the [module manifest](../blob/master/biz.dfch.PS.Cumulus.Utilities.psd1#L145)), and thus all Cmdlets are infixed with "Cumulus" between prefix (verb) an suffix (noun). 
+At the end of this page you will find a list of Cmdlets contained in this module. The "DefaultCommandPrefix" for this module is "Cumulus" (which you can change in the [module manifest](../blob/master/biz.dfch.PS.Cumulus.Utilities.psd1#L145)), and thus all Cmdlets are infixed with "Cumulus" between prefix (verb) an suffix (noun). E.g. the Cmdlet "[[Get-CumulusCredential|Get-Credential]]" will be found under [[Get-Credential]].
 
-For a list of required modules you can check the 'RequiredModules' key in the [module manifest](../blob/master/biz.dfch.PS.Cumulus.Utilities.psd1#L51).
+For a list of required modules you can check the 'RequiredModules' key in the [module manifest](../blob/master/biz.dfch.PS.Cumulus.Utilities.psd1#L51). In general this module will need at least PowerShell v3 and .NET Framework v4.5.1.
+
+After loading the module with "Import-Module biz.dfch.PS.Cumulus.Utilities" there will be a global variable inside your session with the same name as your module with all dots replaced with underscore characters:
+
+	PS > Import-Module biz.dfch.PS.Cumulus.Utilities
+	PS > $biz_dfch_PS_Cumulus_Utilities
+
+	Name          Value
+	----          -----
+	Controllers   {SecurityData, Utilities, ApplicationData}
+	Credential    System.Net.SystemNetworkCredential
+	Format        JSON
+	BaseUrl       /
+	ServerBaseUri http://cumulus/
+	Services      {}
+
+The name of this variable is defined in the "PrivateData" key in the [module manifest](../blob/master/biz.dfch.PS.Cumulus.Utilities.psd1#L138) under "MODULEVAR". During module load it loads the contents of the [module configuration file](../blob/master/biz.dfch.PS.Cumulus.Utilities.xml) where you define the Uri of the Cumulus server and some other settings such as Credentials and REST media format. You have to remove and reload the module to have changes in the configuration file take effect. Changes inside the global module variable '$biz_dfch_PS_Cumulus_Utilities' will have effect on the next execution of a Cmdlet.
+
+Note: by default the current user credentials are used to connect to the Cumulus application.
+
+Before you can use any Cmdlets in this module you have to first login to the Cumulus server by using the [[Enter-Cumulus|Enter-Server]] Cmdlet. This will create you service references to all DataServiceContexts defined for the application. As there are not Cmdlets for all entity sets and operations it is best to save a reference to the DataServiceContext in a variable like this:
+
+	PS > $svc = Enter-Cumulus;
+	PS > $svc;
+
+	Name            Value
+	----            -----
+	SecurityData    CumulusWrapper.SecurityData.SecurityData
+	Utilities       CumulusWrapper.Utilities.Utilities
+	ApplicationData CumulusWrapper.ApplicationData.ApplicationData
+
+You can then access any entity set or action via the '$svc' variable, e.g. to retrieve all HealthCheck counters of the Cumulus application you could issues a request like this:
+
+	PS C:\Users\Administrator> $svc.Utilities.HealthChecks
+
+	Id          : ApplicationStartup
+	Description : The system started successfully at '2014-11-08 12:09:31.858+00:00'. ApplicationData.svc OK. SecurityService.svc OK.
+	TimeStamp   : 11/8/2014 12:09:31 PM +00:00
+	Status      : OK
+	Active      : True
+
+	Id          : Database
+	Description : Database read/write access OK.
+	TimeStamp   : 11/8/2014 12:09:31 PM +00:00
+	Status      : OK
+	Active      : True
+
+	Id          : Status
+	Description : All system components are running OK. Have fun.
+	TimeStamp   : 11/8/2014 12:09:31 PM +00:00
+	Status      : OK
+	Active      : True
+
+	Id          : SystemInformationIpAddress
+	Description : 10.0.0.4
+	TimeStamp   : 11/8/2014 12:09:31 PM +00:00
+	Status      : OK
+	Active      : True
+
+	Id          : SystemInformationServerName
+	Description : Cumulus
+	TimeStamp   : 11/8/2014 12:09:31 PM +00:00
+	Status      : OK
+	Active      : True
+
+Keep in mind that you have to possess the appropriate permissions to execute this operation (i.e. 'HealthCheckCanRead'). To get health check information about a specific counter you could use the [[Get-HealthCheck]] Cmdlet or the [[Set-HealthCheck]] Cmdlet to set health check information.
+
+Note: Connection to the server and permissions are only check during Cmdlet execution. So even if [[Enter-Server]] does not throw an error it does not mean that the connection to the server was successful. To make sure issue some Cmdlet like [[Get-CumulusHealthCheck -ListAvailable|Get-HealthCheck]] to make sure you can actually communicate with the server.
+
+To retrieve the version of the module you can issue a command like this (after the module is loaded):
+
+	PS > $m = Get-Module biz.dfch.PS.Cumulus.Utilities
+	PS > $m.Version
+
+	Major  Minor  Build  Revision
+	-----  -----  -----  --------
+	1      0      0      20141031
 
 ALIASES
 
