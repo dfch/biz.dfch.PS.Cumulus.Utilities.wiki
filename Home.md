@@ -10,9 +10,9 @@ ALIASES
 
 [Enter-Cumulus](Enter-Server) Performs a login to a Cumulus server.
 
-FUNCTION
+FUNCTIONS
 
-[Enter-CumulusServer](Enter-Server) Performs a login to a Cumulus server.
+[[Enter-CumulusServer]|[Enter-Server]] Performs a login to a Cumulus server.
 
 [Get-CumulusCredential](Get-Credential)
 
