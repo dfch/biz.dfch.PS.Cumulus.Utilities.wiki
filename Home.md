@@ -1,8 +1,12 @@
+This wiki contains a quick description on how to use the Cmdlets in this module and also gives some examples. Most of the help is retrieved from the inline help in the Cmdlets itself. So you can also get the documentation with "Get-Help Get-CumulusCmdlet -full".
+
 DESCRIPTION
 
 At the end of this page you will find a list of Cmdlets contained in this module. The "DefaultCommandPrefix" for this module is "Cumulus" (which you can change in the [module manifest](../blob/master/biz.dfch.PS.Cumulus.Utilities.psd1#L145)), and thus all Cmdlets are infixed with "Cumulus" between prefix (verb) an suffix (noun). E.g. the Cmdlet "[[Get-CumulusCredential|Get-Credential]]" will be found under [[Get-Credential]].
 
 For a list of required modules you can check the 'RequiredModules' key in the [module manifest](../blob/master/biz.dfch.PS.Cumulus.Utilities.psd1#L51). In general this module will need at least PowerShell v3 and .NET Framework v4.5.1.
+
+The module must reside in a path that is referenced by the '$ENV:PSModulePath' variable. It is best to put it into a system path instead of a user path (unless you want to use the module only for yourself).
 
 After loading the module with "Import-Module biz.dfch.PS.Cumulus.Utilities" there will be a global variable inside your session with the same name as your module with all dots replaced with underscore characters:
 
