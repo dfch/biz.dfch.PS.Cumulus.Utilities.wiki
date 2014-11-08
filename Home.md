@@ -1,32 +1,37 @@
-CommandType     Name
------------     ----
+DESCRIPTION
 
-Alias           [Connect-Cumulus]
+The following lists the Cmdlets contained in this module. The "DefaultCommandPrefix" for this module is "Cumulus" (which you can change in the [module manifest](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/blob/master/biz.dfch.PS.Cumulus.Utilities.psd1#L145)), and thus all Cmdlets are infixed with "Cumulus" between prefix (verb) an suffix (noun). 
 
-Alias           [Enter-Cumulus]
+For a list of required modules you can check the 'RequiredModules' key in the [module manifest](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/blob/master/biz.dfch.PS.Cumulus.Utilities.psd1#L51).
 
-Function        [Enter-CumulusServer]
+ALIASES
 
-Function        [Get-CumulusCredential](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Get-Credential)
+[Connect-Cumulus](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Enter-Server) Performs a login to a Cumulus server.
 
-Function        [Get-CumulusDispatchItem]
+[Enter-Cumulus](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Enter-Server) Performs a login to a Cumulus server.
 
-Function        [Get-CumulusFile]
+FUNCTION
 
-Function        [Get-CumulusHealthCheck]
+[Enter-CumulusServer](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Enter-Server) Performs a login to a Cumulus server.
 
-Function        [Get-CumulusKeyNameValue]
+[Get-CumulusCredential](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Get-Credential)
 
-Function        [Remove-CumulusFile]
+[Get-CumulusDispatchItem](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Get-DispatchItem)
 
-Function        [Remove-CumulusKeyNameValue]
+[Get-CumulusFile](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Get-File)
 
-Function        [Set-CumulusFile]
+[Get-CumulusHealthCheck](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Get-HealthCheck)
 
-Function        [Set-CumulusHealthCheck]
+[Get-CumulusKeyNameValue](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Get-KeyNameValue)
 
-Function        [Set-CumulusIaasGroup]
+[Remove-CumulusFile](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Remove-File)
 
-Function        [Set-CumulusKeyNameValue]
+[Remove-CumulusKeyNameValue](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Remove-KeyNameValue)
 
-Function        [Set-CumulusIaasGroup](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Set-IaasGroup)
+[Set-CumulusFile](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Set-File)
+
+[Set-CumulusHealthCheck](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Set-HealthCheck)
+
+[Set-CumulusIaasGroup](../Set-IaasGroup)
+
+[Set-CumulusKeyNameValue](https://github.com/dfch/biz.dfch.PS.Cumulus.Utilities/wiki/Set-KeyNameValue)
