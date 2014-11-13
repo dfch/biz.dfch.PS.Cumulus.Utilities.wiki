@@ -13,7 +13,7 @@ DEFINITION
 USAGE
 
 	$svc1 = Enter-Cumulus https://appserver1;
-	Get-HealthChecl Status -Svc $svc1;
+	Get-HealthCheck Status -Svc $svc1;
 
 	$svc2 = Enter-Cumulus https://appserver2;
-	Get-HealthChecl Status -Svc $svc2;
+	Get-HealthCheck Status -Svc $svc2;
