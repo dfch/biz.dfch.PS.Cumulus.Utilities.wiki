@@ -4,6 +4,10 @@ GENERAL
 
 The Cmdlets in this module are used in conjunction with the d-fens Cumulus automation framework, which is a .NET based application that orchestrates infrastructure and other services. The complete application is exposed via an [ODATA](http://odata.org) based REST API. The Cmdlets in this module abstract the ODATA REST implementation by communicating with a .NET service reference inside class library that encapsulates the REST endpoints. The Cmdlets in turn facilitate handling of the .NET objects.
 
+Furthermore this module relies on other modules and assemblies (look it up in the [module manifest](../blob/master/biz.dfch.PS.Cumulus.Utilities.psd1)), namely the PowerShell modules [biz.dfch.PS.System.Utilities](/dfch/biz.dfch.PS.System.Utilities) and [biz.dfch.PS.System.Logging](/dfch/biz.dfch.PS.System.Logging). So you have to install them as well to get it running. 
+
+You can also download this module via [NuGet](http://nuget.org) with [Install-Package biz.dfch.PS.Cumulus.Utilities](https://www.nuget.org/packages/biz.dfch.PS.Cumulus.Utilities/) (currently the dependent modules are not referenced in this package).
+
 DESCRIPTION
 
 At the end of this page you will find a list of Cmdlets contained in this module. The "DefaultCommandPrefix" for this module is "Cumulus" (which you can change in the [module manifest](../blob/master/biz.dfch.PS.Cumulus.Utilities.psd1#L145)), and thus all Cmdlets are infixed with "Cumulus" between prefix (verb) an suffix (noun). E.g. the Cmdlet "[[Get-CumulusCredential|Get-Credential]]" will be found under [[Get-Credential]].
