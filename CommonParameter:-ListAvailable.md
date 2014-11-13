@@ -1,6 +1,6 @@
 DESCRIPTION
 
-Most "Get" Cmdlets provide an optional parameter '-ListAvailable' which is very often the DefaultParameterSetName too. That means that you can either have the Cmdlet "Get" a specific entity from the entity set or the whole entity set (often in an abbreviated form).
+Most "Get" Cmdlets provide an optional parameter '-ListAvailable' which is the DefaultParameterSetName too, if available). That means that you can either have the Cmdlet "Get" a specific entity from the entity set or the whole entity set (often in an abbreviated form).
 This is helpful in case you do not know the exact name of an entity you would like to retrieve. E.g. [[Get-HealthCheck]] can either list you all available health checks or retrieve a single instance.
 
 USAGE
