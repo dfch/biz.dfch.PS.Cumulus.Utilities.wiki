@@ -31,6 +31,8 @@ The '$svc' is actually just a hashtable referencing the session global module va
 	-------- -------- ----      --------
 	True     True     Hashtable System.Object
 
+The reason not to reference the '$biz_dfch_PS_Cumulus_Utilities.Services' directly but instead use '$svc' is, that it's name is defined in [module manifest](../blob/master/biz.dfch.PS.Cumulus.Utilities.psd1) (in addition to the 'DefaultCommandPrefix'). In case you change that, all your references would have to be updated. So once you start using '$svc' (as returned by [[Enter-Server]] you are abstracted from this configuration detail.
+
 USAGE
 
 	$svc1 = Enter-Cumulus https://appserver1;
