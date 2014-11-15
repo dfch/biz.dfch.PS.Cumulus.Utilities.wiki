@@ -6,4 +6,4 @@ General-Guisan-Strasse 6
 CH-6300 Zug  
 Switzerland
 
-For my "Cumulus" related information check the "[Cumulus](http://d-fens.ch/tag/cumulus/)" tag on the company web site.
+For more "Cumulus" related information check the "[Cumulus](http://d-fens.ch/tag/cumulus/)" tag on the company web site.
