@@ -8,6 +8,8 @@ Furthermore this module relies on other modules and assemblies (look it up in th
 
 You can also download this module via [NuGet](http://nuget.org) with [Install-Package biz.dfch.PS.Cumulus.Utilities](https://www.nuget.org/packages/biz.dfch.PS.Cumulus.Utilities/) (currently the dependent modules are not referenced in this package).
 
+All Cmdlets are now digitally signed.
+
 DESCRIPTION
 
 At the end of this page you will find a list of Cmdlets contained in this module. The "DefaultCommandPrefix" for this module is "Cumulus" (which you can change in the [module manifest](../blob/master/biz.dfch.PS.Cumulus.Utilities.psd1#L145)), and thus all Cmdlets are infixed with "Cumulus" between prefix (verb) an suffix (noun). E.g. the Cmdlet "[[Get-CumulusCredential|Get-Credential]]" will be found under [[Get-Credential]].
