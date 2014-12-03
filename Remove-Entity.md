@@ -24,7 +24,7 @@ For most entity types Cumulus does not provide a dedicated Cmdlet to remove enti
 1. You actually first have to grab the requested entity, sometimes there is a special "Get-Cmdlet" available for that, like [[Get-Credential]]
 1. You then "remove" the object via [DeleteObject](http://msdn.microsoft.com/en-us/library/system.data.services.client.dataservicecontext.deleteobject) from the local entity cache which you can manually view by issuing the following command:
 
-	PS > $svc.ApplicationData.Entities
+	```PS > $svc.ApplicationData.Entities```
 
 1. You then have to commit the changes to the Cumulus server, by executing [SaveChanges](http://msdn.microsoft.com/en-us/library/cc647016).
 1. Optionally you can inspect the result, usually a StatusCode of HTTP 204 is returned.
