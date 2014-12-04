@@ -140,3 +140,5 @@ FUNCTIONS
 OTHER FUNCTIONALITY
 
 Not all the functionality of Cumulus is wrapped inside Cmdlets. This is especially true for 'Get' operations. So in case you want to work with an entity set or entity that is not covered by any Cmdlets you can still access and modify them via the DataServiceContext that is accessible via the session global module variable [$biz_dfch_PS_Cumulus_Utilities](../blob/master/biz.dfch.PS.Cumulus.Utilities.psd1#L137). For further information see [[CommonParameter-Svc]].
+
+In addition, there is often no specific 'Remove' Cmdlet. However, this is easy to implement as described in [[Remove-Entity].
