@@ -12,8 +12,8 @@ SYNTAX
     Get-CumulusKeyNameValue [[-OrderBy] <String[]>] [[-Select] <String[]>] [-First <Int32>] [-svc <Hashtable>] [-ListAvailable] [-As <String>] 	
     [<CommonParameters>]	
     	
-    Get-CumulusKeyNameValue [[-Key] <String>] [[-Name] <String>] [[-Value] <String>] [[-OrderBy] <String[]>] [[-Select] <String[]>] [-First <Int32>] 	
-    [-DefaultValue <Object>] [-svc <Hashtable>] [-As <String>] [<CommonParameters>]	
+    Get-CumulusKeyNameValue [[-Key] <String>] [[-Name] <String>] [[-Value] <String>] [[-OrderBy] <String[]>] [[-Select] <String[]>] [-ValueOnly] [-First 	
+    <Int32>] [-DefaultValue <Object>] [-svc <Hashtable>] [-As <String>] [<CommonParameters>]	
     	
     	
 DESCRIPTION
@@ -27,7 +27,7 @@ DESCRIPTION
 PARAMETERS
 	
     -Key <String>	
-        Specifies the Key property of the entity. Most of the time this will be a specifier like 'cumulus.topic.subtopic'.	
+        Specifies the Key property of the entity.	
         	
         Required?                    false	
         Position?                    1	
@@ -45,7 +45,7 @@ PARAMETERS
         Accept wildcard characters?  false	
         	
     -Value <String>	
-        Specifies the Name property of the entity.	
+        Specifies the Value property of the entity.	
         	
         Required?                    false	
         Position?                    3	
@@ -63,10 +63,21 @@ PARAMETERS
         Accept wildcard characters?  false	
         	
     -Select <String[]>	
+        Specifies what to return from the search	
         	
         Required?                    false	
         Position?                    5	
         Default value                @('Key','Name','Value')	
+        Accept pipeline input?       false	
+        Accept wildcard characters?  false	
+        	
+    -ValueOnly [<SwitchParameter>]	
+        Specifies to return only values without header information. 	
+        This parameter takes precendes over the 'Select' parameter.	
+        	
+        Required?                    false	
+        Position?                    named	
+        Default value                False	
         Accept pipeline input?       false	
         Accept wildcard characters?  false	
         	
@@ -76,6 +87,7 @@ PARAMETERS
         [Switch] $Descending = $false	
         ,
 	
+        Limits the output to the specified number of entries	
         	
         Required?                    false	
         Position?                    named	
@@ -84,6 +96,7 @@ PARAMETERS
         Accept wildcard characters?  false	
         	
     -DefaultValue <Object>	
+        This value is only returned if the regular search would have returned no results	
         	
         Required?                    false	
         Position?                    named	
@@ -92,6 +105,7 @@ PARAMETERS
         Accept wildcard characters?  false	
         	
     -svc <Hashtable>	
+        Specifies a references to the cumulus endpoints	
         	
         Required?                    false	
         Position?                    named	
@@ -100,6 +114,7 @@ PARAMETERS
         Accept wildcard characters?  false	
         	
     -ListAvailable [<SwitchParameter>]	
+        Specifies to return all existing KNV entities	
         	
         Required?                    false	
         Position?                    named	
@@ -108,6 +123,7 @@ PARAMETERS
         Accept wildcard characters?  false	
         	
     -As <String>	
+        Specifies the return format of the search	
         	
         Required?                    false	
         Position?                    named	
@@ -280,10 +296,28 @@ EXAMPLE6
 EXAMPLE7
 	
     	
-    C:\PS>Gets all entris with Key 'biz.dfch.infrastructure.inventory' and Name 'ServerTier' but only return the Value.	
+    C:\PS>(Get-CumulusKeyNameValue biz.dfch.infrastructure.inventory ServerTier -Select Value).Value	
     	
     	
-    (Get-CumulusKeyNameValue biz.dfch.infrastructure.inventory ServerTier -Select Value).Value	
+    Gets all entris with Key 'biz.dfch.infrastructure.inventory' and Name 'ServerTier' but only return the Value.	
+    	
+    Tier 2	
+    Tier 3	
+    Tier 4	
+    	
+    	
+    	
+    	
+    	
+EXAMPLE8
+	
+    	
+    C:\PS>Get-CumulusKeyNameValue biz.dfch.infrastructure.inventory ServerTier -ValueOnly	
+    	
+    	
+    As previous example. Gets all entris with Key 'biz.dfch.infrastructure.inventory' 	
+    and Name 'ServerTier' but only return the Value. This example makes use of the 	
+    new 'ValueOnly' switch that facilitates the return of values only.	
     	
     Tier 2	
     Tier 3	
