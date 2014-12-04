@@ -12,8 +12,8 @@ SYNTAX
     Get-CumulusKeyNameValue [[-OrderBy] <String[]>] [[-Select] <String[]>] [-First <Int32>] [-svc <Hashtable>] [-ListAvailable] [-As <String>] 	
     [<CommonParameters>]	
     	
-    Get-CumulusKeyNameValue [[-Key] <String>] [[-Name] <String>] [[-Value] <String>] [[-OrderBy] <String[]>] [[-Select] <String[]>] [-ValueOnly] [-First 	
-    <Int32>] [-DefaultValue <Object>] [-svc <Hashtable>] [-As <String>] [<CommonParameters>]	
+    Get-CumulusKeyNameValue [[-Key] <String>] [[-Name] <String>] [[-Value] <String>] [[-OrderBy] <String[]>] [[-Select] <String[]>] [-ValueOnly] [-ConvertFrom 	
+    <String>] [-First <Int32>] [-DefaultValue <Object>] [-svc <Hashtable>] [-As <String>] [<CommonParameters>]	
     	
     	
 DESCRIPTION
@@ -78,6 +78,16 @@ PARAMETERS
         Required?                    false	
         Position?                    named	
         Default value                False	
+        Accept pipeline input?       false	
+        Accept wildcard characters?  false	
+        	
+    -ConvertFrom <String>	
+        Specifies to return only values without header information. 	
+        This parameter takes precendes over the 'Select' parameter.	
+        	
+        Required?                    false	
+        Position?                    named	
+        Default value                	
         Accept pipeline input?       false	
         Accept wildcard characters?  false	
         	
@@ -322,6 +332,75 @@ EXAMPLE8
     Tier 2	
     Tier 3	
     Tier 4	
+    	
+    	
+    	
+    	
+    	
+EXAMPLE9
+	
+    	
+    PS >Get-KeyNameValue ConvertFromJsonTest	
+    	
+    	
+    Key         Name  Value	
+    ---         ----  -----
+	
+    ConvertFromJsonTest Name1 ["arr11","arr12"]	
+    ConvertFromJsonTest Name2 ["arr21","arr22"]	
+    ConvertFromJsonTest Name3 ["arr31","arr32"]	
+    	
+    PS > Get-KeyNameValue ConvertFromJsonTest -ValueOnly	
+    ["arr11","arr12"]	
+    ["arr21","arr22"]	
+    ["arr31","arr32"]	
+    	
+    PS > Get-KeyNameValue ConvertFromJsonTest -ValueOnly -Convert json	
+    arr11	
+    arr12	
+    arr21	
+    arr22	
+    arr31	
+    arr32	
+    	
+    PS > Get-KeyNameValue ConvertFromJsonTest -ValueOnly -Convert json -First 1	
+    arr11	
+    arr12	
+    	
+    PS > Set-KeyNameValue ConvertFromJsonTest Name20 Non-Valid-Json	
+    PS > Set-KeyNameValue ConvertFromJsonTest Name20 Non-Valid-Json -CreateIfNotExist;	
+    PS > Get-KeyNameValue ConvertFromJsonTest -ValueOnly	
+    ["arr11","arr12"]	
+    ["arr21","arr22"]	
+    Non-Valid-Json	
+    ["arr31","arr32"]	
+    PS > Get-KeyNameValue ConvertFromJsonTest -ValueOnly -Convert json -as json-pretty	
+    [
+	
+      [
+	
+        "arr11",	
+        "arr12"	
+      ],
+	
+      [
+	
+        "arr21",	
+        "arr22"	
+      ],
+	
+      "Non-Valid-Json",	
+      [
+	
+        "arr31",	
+        "arr32"	
+      ]
+	
+    ]
+	
+    	
+    This example shows how to decode JSON values while querying them from the KNV store.	
+    When the returned data is not JSON it returned unchanged	
     	
     	
     	
