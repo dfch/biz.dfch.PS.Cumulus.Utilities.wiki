@@ -9,19 +9,19 @@ SYNOPSIS
     	
 SYNTAX
 	
-    Get-CumulusKeyNameValue [[-OrderBy] <String[]>] [[-Select] <String[]>] [-svc <Hashtable>] [-ListAvailable] [-As <String>] 	
+    Get-CumulusKeyNameValue [[-OrderBy] <String[]>] [[-Select] <String[]>] [-First <Int32>] [-svc <Hashtable>] [-ListAvailable] [-As <String>] 	
     [<CommonParameters>]	
     	
-    Get-CumulusKeyNameValue [[-Key] <String>] [[-Name] <String>] [[-Value] <String>] [[-OrderBy] <String[]>] [[-Select] <String[]>] [-svc 	
-    <Hashtable>] [-As <String>] [<CommonParameters>]	
+    Get-CumulusKeyNameValue [[-Key] <String>] [[-Name] <String>] [[-Value] <String>] [[-OrderBy] <String[]>] [[-Select] <String[]>] [-First <Int32>] 	
+    [-DefaultValue <Object>] [-svc <Hashtable>] [-As <String>] [<CommonParameters>]	
     	
     	
 DESCRIPTION
 	
     Retrieves keyed name/value pairs from the Cumulus server.	
     	
-    The K/N/V store stores arbitrary data that can be selected by either key, name, value or a combination of both. Besides specifying a 	
-    selection you can furthermore define the order, the selected columns and the return format.	
+    The K/N/V store stores arbitrary data that can be selected by either key, name, value or a combination of both. Besides specifying a selection you can 	
+    furthermore define the order, the selected columns and the return format.	
     	
 	
 PARAMETERS
@@ -70,12 +70,28 @@ PARAMETERS
         Accept pipeline input?       false	
         Accept wildcard characters?  false	
         	
-    -svc <Hashtable>	
+    -First <Int32>	
         [Parameter(Mandatory = $false)]	
         [Alias("Desc")]	
         [Switch] $Descending = $false	
         ,
 	
+        	
+        Required?                    false	
+        Position?                    named	
+        Default value                0	
+        Accept pipeline input?       false	
+        Accept wildcard characters?  false	
+        	
+    -DefaultValue <Object>	
+        	
+        Required?                    false	
+        Position?                    named	
+        Default value                	
+        Accept pipeline input?       false	
+        Accept wildcard characters?  false	
+        	
+    -svc <Hashtable>	
         	
         Required?                    false	
         Position?                    named	
@@ -107,8 +123,8 @@ PARAMETERS
     	
 INPUTS
 	
-    You basically specify key, name and value to be retrieved. If one or more of these parameters are omitted all entities are returned that 	
-    match these criteria.	
+    You basically specify key, name and value to be retrieved. If one or more of these parameters are omitted all entities are returned that match these 	
+    criteria.	
         	
     	
     	
@@ -129,8 +145,7 @@ NOTES
 EXAMPLE1
 	
     	
-    C:\PS>Retrieves the first 5 entities from the entity set. Not specifing Key, Name or Value is the same as you would specify the 	
-    'ListAvailable' parameter.	
+    C:\PS>Retrieves the first 5 entities from the entity set. Not specifing Key, Name or Value is the same as you would specify the 'ListAvailable' parameter.	
     	
     	
     Get-CumulusKeyNameValue | Select -First 5	
@@ -138,11 +153,11 @@ EXAMPLE1
     Key                               Name              Value	
     ---                               ----              -----
 	
-    com.ebay.infrastructure.inventory ApplicationSystem Application Server	
-    com.ebay.infrastructure.inventory ApplicationSystem Genesys	
-    com.ebay.infrastructure.inventory ApplicationSystem Other	
-    com.ebay.infrastructure.inventory ApplicationSystem Print Server	
-    com.ebay.infrastructure.inventory ApplicationSystem Term Server	
+    com.acme.infrastructure.inventory ApplicationSystem Application Server	
+    com.acme.infrastructure.inventory ApplicationSystem Exchange	
+    com.acme.infrastructure.inventory ApplicationSystem Other	
+    com.acme.infrastructure.inventory ApplicationSystem Print Server	
+    com.acme.infrastructure.inventory ApplicationSystem Term Server	
     	
     	
     	
@@ -151,10 +166,10 @@ EXAMPLE1
 EXAMPLE2
 	
     	
-    C:\PS>Gets all entris with Key 'biz.dfch.infrastructure.inventory'.	
+    C:\PS>Get-CumulusKeyNameValue biz.dfch.infrastructure.inventory	
     	
     	
-    Get-CumulusKeyNameValue biz.dfch.infrastructure.inventory	
+    Gets all entris with Key 'biz.dfch.infrastructure.inventory'.	
     	
     Key                               Name       Value	
     ---                               ----       -----
@@ -177,10 +192,10 @@ EXAMPLE2
 EXAMPLE3
 	
     	
-    C:\PS>As previous example. Gets all entris with Key 'biz.dfch.infrastructure.inventory' but now also specifies Name 'ServerRole'.	
+    C:\PS>Get-CumulusKeyNameValue biz.dfch.infrastructure.inventory ServerRole	
     	
     	
-    Get-CumulusKeyNameValue biz.dfch.infrastructure.inventory	
+    As previous example. Gets all entris with Key 'biz.dfch.infrastructure.inventory' but now also specifies Name 'ServerRole'.	
     	
     Key                               Name       Value	
     ---                               ----       -----
@@ -196,11 +211,29 @@ EXAMPLE3
 EXAMPLE4
 	
     	
-    C:\PS>As previous example. Gets all entris with Key 'biz.dfch.infrastructure.inventory' but now also specifies Name 'ServerRole' and also 	
-    specify return format as 'json-pretty'.	
+    C:\PS>Get-CumulusKeyNameValue biz.dfch.infrastructure.inventory ServerRole -First 2	
     	
     	
-    Get-CumulusKeyNameValue biz.dfch.infrastructure.inventory -As json-pretty	
+    As previous example. Gets all entris with Key 'biz.dfch.infrastructure.inventory' and Name 'ServerRole' but only return first 2 entries.	
+    	
+    Key                               Name       Value	
+    ---                               ----       -----
+	
+    biz.dfch.infrastructure.inventory ServerRole DEV	
+    biz.dfch.infrastructure.inventory ServerRole INT	
+    	
+    	
+    	
+    	
+    	
+EXAMPLE5
+	
+    	
+    C:\PS>Get-CumulusKeyNameValue biz.dfch.infrastructure.inventory -As json-pretty	
+    	
+    	
+    As previous example. Gets all entris with Key 'biz.dfch.infrastructure.inventory' but now also specifies Name 'ServerRole' and also specify return format 	
+    as 'json-pretty'.	
     	
     [
 	
@@ -232,7 +265,19 @@ EXAMPLE4
     	
     	
     	
-EXAMPLE5
+EXAMPLE6
+	
+    	
+    C:\PS>(Get-CumulusKeyNameValue ExistingKey NonExistingName -Select Value -DefaultValue "myDefaultValue").Value	
+    	
+    	
+    myDefaultValue	
+    	
+    	
+    	
+    	
+    	
+EXAMPLE7
 	
     	
     C:\PS>Gets all entris with Key 'biz.dfch.infrastructure.inventory' and Name 'ServerTier' but only return the Value.	
@@ -251,7 +296,7 @@ EXAMPLE5
     	
 RELATED LINKS
 	
-    Online Version: http://dfch.biz/PS/Cumulus/Utilities/Get-KeyNameValue/ 	
+    Online Version: http://dfch.biz/biz/dfch/PS/Cumulus/Utilities/Get-KeyNameValue/ 	
 	
 	
 	
