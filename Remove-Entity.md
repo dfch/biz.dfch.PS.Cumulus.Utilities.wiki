@@ -2,6 +2,8 @@ For most entity types Cumulus does not provide a dedicated Cmdlet to remove enti
 
 	PS > Import-Module biz.dfch.PS.Cumulus.Utilities
 	PS > $svc = Enter-Cumulus
+	PS > # instead of the previous commands, you could also just execute:
+	PS > # Import-Module biz.dfch.PS.Cumulus.Start
 	PS > $svc.ApplicationData.ManagementUris |? Name -eq 'ITT-ESXVC-001';
 	PS > $mu = $svc.ApplicationData.ManagementUris |? Name -eq 'ITT-ESXVC-001';
 	PS > $mu | Select -Property Name, Description, Created, Modified
