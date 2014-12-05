@@ -1,108 +1,119 @@
+
 NAME
 
     Get-CumulusDispatchItem
+    
+SYNOPSIS
 
+    This Cmdlet assigns a Command or RequestItem to a caller and sets the state of the entity accordingly
+    
 SYNTAX
 
-    Get-CumulusDispatchItem [-Id] <int> [-EntityName] <string> {RequestItem | Command} [-Requester <string>] [-svc <hashtable>] [-As <string>
-    {default | json | json-pretty | xml | xml-pretty}]  [<CommonParameters>]
+    Get-CumulusDispatchItem [-Id] <Int32> [-EntityName] <String> [-Requester <String>] [-svc <Hashtable>] [-As <String>] [<CommonParameters>]
+    
+    Get-CumulusDispatchItem [-Entity] <Object> [-Requester <String>] [-svc <Hashtable>] [-As <String>] [<CommonParameters>]
+    
+    Get-CumulusDispatchItem [-Uri] <Uri> [-Requester <String>] [-svc <Hashtable>] [-As <String>] [<CommonParameters>]
+    
+    
+DESCRIPTION
 
-    Get-CumulusDispatchItem [-Entity] <Object> [-Requester <string>] [-svc <hashtable>] [-As <string> {default | json | json-pretty | xml |
-    xml-pretty}]  [<CommonParameters>]
-
-    Get-CumulusDispatchItem [-Uri] <uri> [-Requester <string>] [-svc <hashtable>] [-As <string> {default | json | json-pretty | xml |
-    xml-pretty}]  [<CommonParameters>]
-
+    This Cmdlet assigns a Command or RequestItem to a caller and sets the state of the entity accordingly
+    
 
 PARAMETERS
 
-    -As <string>
-
-        Required?                    false
-        Position?                    Named
-        Accept pipeline input?       false
-        Parameter set name           (All)
-        Aliases                      ReturnFormat
-        Dynamic?                     false
-
-    -Entity <Object>
-
-        Required?                    true
-        Position?                    0
-        Accept pipeline input?       false
-        Parameter set name           o
-        Aliases                      None
-        Dynamic?                     false
-
-    -EntityName <string>
-
+    -Id <Int32>
+        The id of the entity to modify.
+        
         Required?                    true
         Position?                    1
+        Default value                0
         Accept pipeline input?       false
-        Parameter set name           id
-        Aliases                      None
-        Dynamic?                     false
-
-    -Id <int>
-
+        Accept wildcard characters?  false
+        
+    -EntityName <String>
+        The entity type to modify
+        
         Required?                    true
-        Position?                    0
+        Position?                    2
+        Default value                
         Accept pipeline input?       false
-        Parameter set name           id
-        Aliases                      None
-        Dynamic?                     false
-
-    -Requester <string>
-
-        Required?                    false
-        Position?                    Named
-        Accept pipeline input?       false
-        Parameter set name           (All)
-        Aliases                      None
-        Dynamic?                     false
-
-    -Uri <uri>
-
+        Accept wildcard characters?  false
+        
+    -Entity <Object>
+        The entity to modify
+        
         Required?                    true
-        Position?                    0
+        Position?                    1
+        Default value                
         Accept pipeline input?       false
-        Parameter set name           uri
-        Aliases                      None
-        Dynamic?                     false
-
-    -svc <hashtable>
-
+        Accept wildcard characters?  false
+        
+    -Uri <Uri>
+        The REST uri of the entity
+        
+        Required?                    true
+        Position?                    1
+        Default value                
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
+        
+    -Requester <String>
+        The requester to assign the entity to
+        
         Required?                    false
-        Position?                    Named
+        Position?                    named
+        Default value                $ENV:COMPUTERNAME
         Accept pipeline input?       false
-        Parameter set name           (All)
-        Aliases                      Services
-        Dynamic?                     false
-
+        Accept wildcard characters?  false
+        
+    -svc <Hashtable>
+        Service reference to Cumulus
+        
+        Required?                    false
+        Position?                    named
+        Default value                (Get-Variable -Name $MyInvocation.MyCommand.Module.PrivateData.MODULEVAR -ValueOnly).Services
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
+        
+    -As <String>
+        Specifies the return format of this Cmdlet
+        
+        Required?                    false
+        Position?                    named
+        Default value                default
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
+        
     <CommonParameters>
         This cmdlet supports the common parameters: Verbose, Debug,
         ErrorAction, ErrorVariable, WarningAction, WarningVariable,
-        OutBuffer and OutVariable. For more information, see
-        about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216).
-
-
+        OutBuffer and OutVariable. For more information, see 
+        about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216). 
+    
 INPUTS
 
-    None
-
-
+    
 OUTPUTS
 
-    System.Object
+    
+EXAMPLE1
 
-ALIASES
+    
+    C:\PS>Get-DispatchItem 42 Command
+    
+    
+    Get the Command entity with id 42 assigned to the caller.
+    
+    
+    
+    
+    
+    
+RELATED LINKS
 
-    None
 
 
-REMARKS
 
-    Get-Help cannot find the Help files for this cmdlet on this computer. It is displaying only partial help.
-        -- To download and install Help files for the module that includes this cmdlet, use Update-Help.
-        -- To view the Help topic for this cmdlet online, type: "Get-Help Get-CumulusDispatchItem -Online" or
-           go to http://dfch.biz/PS/Cumulus/Utilities/Get-DispatchItem/.
+

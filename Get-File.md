@@ -1,132 +1,147 @@
+
 NAME
 
     Get-CumulusFile
+    
+SYNOPSIS
 
+    Retrieves a file from the file store.
+    
 SYNTAX
 
-    Get-CumulusFile [-Name] <string> [[-Version] <int>] [[-CreatedBy] <string>] [[-ModifiedBy] <string>] [[-Select] <string[]> {Name | Version
-    | Description | Value | Checksum}] [-svc <hashtable>] [-AllVersions] [-ExactName] [-As <string> {default | json | json-pretty | xml |
-    xml-pretty}]  [<CommonParameters>]
+    Get-CumulusFile [-svc <Hashtable>] [-ListAvailable] [-As <String>] [<CommonParameters>]
+    
+    Get-CumulusFile [-Name] <String> [[-Version] <Int32>] [[-CreatedBy] <String>] [[-ModifiedBy] <String>] [[-Select] <String[]>] [-svc <Hashtable>] 
+    [-AllVersions] [-ExactName] [-As <String>] [<CommonParameters>]
+    
+    
+DESCRIPTION
 
-    Get-CumulusFile [-svc <hashtable>] [-ListAvailable] [-As <string> {default | json | json-pretty | xml | xml-pretty}]  [<CommonParameters>]
-
+    Retrieves a file from the file store.
+    
+    You can retrieve any files and versions from the file store. By default only the latest version is returned.
+    
 
 PARAMETERS
 
-    -AllVersions
-
-        Required?                    false
-        Position?                    Named
+    -Name <String>
+        Specifies the name of the file
+        
+        Required?                    true
+        Position?                    1
+        Default value                
         Accept pipeline input?       false
-        Parameter set name           name
-        Aliases                      a
-        Dynamic?                     false
-
-    -As <string>
-
-        Required?                    false
-        Position?                    Named
-        Accept pipeline input?       false
-        Parameter set name           (All)
-        Aliases                      ReturnFormat
-        Dynamic?                     false
-
-    -CreatedBy <string>
-
+        Accept wildcard characters?  false
+        
+    -Version <Int32>
+        Filter by version
+        
         Required?                    false
         Position?                    2
+        Default value                0
         Accept pipeline input?       false
-        Parameter set name           name
-        Aliases                      None
-        Dynamic?                     false
-
-    -ExactName
-
-        Required?                    false
-        Position?                    Named
-        Accept pipeline input?       false
-        Parameter set name           name
-        Aliases                      None
-        Dynamic?                     false
-
-    -ListAvailable
-
-        Required?                    false
-        Position?                    Named
-        Accept pipeline input?       false
-        Parameter set name           list
-        Aliases                      None
-        Dynamic?                     false
-
-    -ModifiedBy <string>
-
+        Accept wildcard characters?  false
+        
+    -CreatedBy <String>
+        Filter by creation date
+        
         Required?                    false
         Position?                    3
+        Default value                
         Accept pipeline input?       false
-        Parameter set name           name
-        Aliases                      None
-        Dynamic?                     false
-
-    -Name <string>
-
-        Required?                    true
-        Position?                    0
-        Accept pipeline input?       false
-        Parameter set name           name
-        Aliases                      n
-        Dynamic?                     false
-
-    -Select <string[]>
-
+        Accept wildcard characters?  false
+        
+    -ModifiedBy <String>
+        Filter by modification date
+        
         Required?                    false
         Position?                    4
+        Default value                
         Accept pipeline input?       false
-        Parameter set name           name
-        Aliases                      Return, s
-        Dynamic?                     false
-
-    -Version <int>
-
+        Accept wildcard characters?  false
+        
+    -Select <String[]>
+        Specify the attribute of the file to return
+        
         Required?                    false
-        Position?                    1
+        Position?                    5
+        Default value                @()
         Accept pipeline input?       false
-        Parameter set name           name
-        Aliases                      None
-        Dynamic?                     false
-
-    -svc <hashtable>
-
+        Accept wildcard characters?  false
+        
+    -svc <Hashtable>
+        Service reference to Cumulus
+        
         Required?                    false
-        Position?                    Named
+        Position?                    named
+        Default value                (Get-Variable -Name $MyInvocation.MyCommand.Module.PrivateData.MODULEVAR -ValueOnly).Services
         Accept pipeline input?       false
-        Parameter set name           (All)
-        Aliases                      Services
-        Dynamic?                     false
-
+        Accept wildcard characters?  false
+        
+    -ListAvailable [<SwitchParameter>]
+        Indicates to return all file information
+        
+        Required?                    false
+        Position?                    named
+        Default value                False
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
+        
+    -AllVersions [<SwitchParameter>]
+        Indicates to return all version information
+        
+        Required?                    false
+        Position?                    named
+        Default value                False
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
+        
+    -ExactName [<SwitchParameter>]
+        Specifies to perform an exact search on the given name
+        
+        Required?                    false
+        Position?                    named
+        Default value                True
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
+        
+    -As <String>
+        Specifies the return format of the Cmdlet
+        
+        Required?                    false
+        Position?                    named
+        Default value                default
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
+        
     <CommonParameters>
         This cmdlet supports the common parameters: Verbose, Debug,
         ErrorAction, ErrorVariable, WarningAction, WarningVariable,
-        OutBuffer and OutVariable. For more information, see
-        about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216).
-
-
+        OutBuffer and OutVariable. For more information, see 
+        about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216). 
+    
 INPUTS
 
-    None
-
-
+    
 OUTPUTS
 
-    System.Object
+    
+EXAMPLE1
 
-ALIASES
+    
+    C:\PS>Get-File "myFile" -Version 4
+    
+    
+    Retrieves the file 'myFile' with the version '4' from the file store.
+    
+    
+    
+    
+    
+    
+RELATED LINKS
 
-    None
 
 
-REMARKS
 
-    Get-Help cannot find the Help files for this cmdlet on this computer. It is displaying only partial help.
-        -- To download and install Help files for the module that includes this cmdlet, use Update-Help.
-        -- To view the Help topic for this cmdlet online, type: "Get-Help Get-CumulusFile -Online" or
-           go to http://dfch.biz/PS/Cumulus/Utilities/Get-File/.
+

@@ -1,209 +1,125 @@
-	
+
 NAME
-	
-    Set-CumulusKeyNameValue	
-    	
-SYNOPSIS
-	
-    	
+
+    Set-CumulusKeyNameValue
+    
 SYNTAX
-	
-    Set-CumulusKeyNameValue [-Key] <String> [-NewKey <String>] [-Name] <String> [-NewName <String>] [-Value] <String> [-NewValue <String>] 	
-    [-CreateIfNotExist] [-svc <Hashtable>] [-As <String>] [<CommonParameters>]	
-    	
-    	
-DESCRIPTION
-	
-    	
-	
+
+    Set-CumulusKeyNameValue [-Key] <string> [-Name] <string> [-Value] <string> [-NewKey <string>] [-NewName <string>] [-NewValue <string>] [-CreateIfNotExist] 
+    [-svc <hashtable>] [-As <string> {default | json | json-pretty | xml | xml-pretty}]  [<CommonParameters>]
+    
+    
 PARAMETERS
-	
-    -Key <String>	
-        	
-        Required?                    true	
-        Position?                    1	
-        Default value                	
-        Accept pipeline input?       false	
-        Accept wildcard characters?  false	
-        	
-    -NewKey <String>	
-        	
-        Required?                    false	
-        Position?                    named	
-        Default value                	
-        Accept pipeline input?       false	
-        Accept wildcard characters?  false	
-        	
-    -Name <String>	
-        	
-        Required?                    true	
-        Position?                    2	
-        Default value                	
-        Accept pipeline input?       false	
-        Accept wildcard characters?  false	
-        	
-    -NewName <String>	
-        	
-        Required?                    false	
-        Position?                    named	
-        Default value                	
-        Accept pipeline input?       false	
-        Accept wildcard characters?  false	
-        	
-    -Value <String>	
-        	
-        Required?                    true	
-        Position?                    3	
-        Default value                	
-        Accept pipeline input?       false	
-        Accept wildcard characters?  false	
-        	
-    -NewValue <String>	
-        	
-        Required?                    false	
-        Position?                    named	
-        Default value                	
-        Accept pipeline input?       false	
-        Accept wildcard characters?  false	
-        	
-    -CreateIfNotExist [<SwitchParameter>]	
-        	
-        Required?                    false	
-        Position?                    named	
-        Default value                False	
-        Accept pipeline input?       false	
-        Accept wildcard characters?  false	
-        	
-    -svc <Hashtable>	
-        	
-        Required?                    false	
-        Position?                    named	
-        Default value                (Get-Variable -Name $MyInvocation.MyCommand.Module.PrivateData.MODULEVAR -ValueOnly).Services	
-        Accept pipeline input?       false	
-        Accept wildcard characters?  false	
-        	
-    -As <String>	
-        	
-        Required?                    false	
-        Position?                    named	
-        Default value                default	
-        Accept pipeline input?       false	
-        Accept wildcard characters?  false	
-        	
-    <CommonParameters>	
-        This cmdlet supports the common parameters: Verbose, Debug,	
-        ErrorAction, ErrorVariable, WarningAction, WarningVariable,	
-        OutBuffer and OutVariable. For more information, see 	
-        about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216). 	
-    	
+
+    -As <string>
+        
+        Required?                    false
+        Position?                    Named
+        Accept pipeline input?       false
+        Parameter set name           (All)
+        Aliases                      ReturnFormat
+        Dynamic?                     false
+        
+    -CreateIfNotExist
+        
+        Required?                    false
+        Position?                    Named
+        Accept pipeline input?       false
+        Parameter set name           (All)
+        Aliases                      c
+        Dynamic?                     false
+        
+    -Key <string>
+        
+        Required?                    true
+        Position?                    0
+        Accept pipeline input?       false
+        Parameter set name           (All)
+        Aliases                      k
+        Dynamic?                     false
+        
+    -Name <string>
+        
+        Required?                    true
+        Position?                    1
+        Accept pipeline input?       false
+        Parameter set name           (All)
+        Aliases                      n
+        Dynamic?                     false
+        
+    -NewKey <string>
+        
+        Required?                    false
+        Position?                    Named
+        Accept pipeline input?       false
+        Parameter set name           (All)
+        Aliases                      None
+        Dynamic?                     false
+        
+    -NewName <string>
+        
+        Required?                    false
+        Position?                    Named
+        Accept pipeline input?       false
+        Parameter set name           (All)
+        Aliases                      None
+        Dynamic?                     false
+        
+    -NewValue <string>
+        
+        Required?                    false
+        Position?                    Named
+        Accept pipeline input?       false
+        Parameter set name           (All)
+        Aliases                      None
+        Dynamic?                     false
+        
+    -Value <string>
+        
+        Required?                    true
+        Position?                    2
+        Accept pipeline input?       false
+        Parameter set name           (All)
+        Aliases                      v
+        Dynamic?                     false
+        
+    -svc <hashtable>
+        
+        Required?                    false
+        Position?                    Named
+        Accept pipeline input?       false
+        Parameter set name           (All)
+        Aliases                      Services
+        Dynamic?                     false
+        
+    <CommonParameters>
+        This cmdlet supports the common parameters: Verbose, Debug,
+        ErrorAction, ErrorVariable, WarningAction, WarningVariable,
+        OutBuffer and OutVariable. For more information, see 
+        about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216). 
+    
+    
 INPUTS
-	
-    	
+
+    None
+    
+    
 OUTPUTS
-	
-    default | json | json-pretty | xml | xml-pretty | PSCredential | Clear	
-        	
-    	
-    	
-    	
-NOTES
-	
-    	
-    	
-        See module manifest for dependencies and further requirements.	
-    	
-EXAMPLE1
-	
-    	
-    C:\PS>Create a new K/N/V entry if it not exists.	
-    	
-    	
-    Set-CumulusKeyNameValue myKey myName myValue -CreateIfNotExist	
-    	
-    Id         : 3131	
-    Key        : myKey	
-    Name       : myName	
-    Value      : myValue	
-    CreatedBy  : SERVER1\Administrator	
-    Created    : 11/13/2014 11:08:46 PM +00:00	
-    ModifiedBy : SERVER1\Administrator	
-    Modified   : 11/13/2014 11:08:46 PM +00:00	
-    RowVersion : {0, 0, 0, 0...}	
-    	
-    	
-    	
-    	
-    	
-EXAMPLE2
-	
-    	
-    C:\PS>Update an existing K/N/V with new key and new value.	
-    	
-    	
-    Set-CumulusKeyNameValue myKey -NewKey myNewKey myName myValue -NewValue myNewValue	
-    	
-    Id         : 3131	
-    Key        : myNewKey	
-    Name       : myName	
-    Value      : myNewValue	
-    CreatedBy  : SERVER1\Administrator	
-    Created    : 11/13/2014 11:08:46 PM +00:00	
-    ModifiedBy : SERVER1\Administrator	
-    Modified   : 11/13/2014 11:08:46 PM +00:00	
-    RowVersion : {0, 0, 0, 0...}	
-    	
-    	
-    	
-    	
-    	
-EXAMPLE3
-	
-    	
-    C:\PS>Update an existing K/N/V with new key and new value. Return format is json with pretty-print.	
-    	
-    	
-    Set-CumulusKeyNameValue myNewKey -NewKey myNewKey2 myName myNewValue -NewValue myNewValue2 -as json-pretty	
-    {
-	
-      "Id":  3131,	
-      "Key":  "myNewKey2",	
-      "Name":  "myName",	
-      "Value":  "myNewValue2",	
-      "CreatedBy":  "SERVER1\\Administrator",	
-      "Created":  "\/Date(1415920126010)\/",	
-      "ModifiedBy":  "SERVER1\\Administrator",	
-      "Modified":  "\/Date(1415920126010)\/",	
-      "RowVersion":  [	
-        0,
-	
-        0,
-	
-        0,
-	
-        0,
-	
-        0,
-	
-        2,
-	
-        152,
-	
-        17
-	
-        ]
-	
-    }
-	
-    	
-    	
-    	
-    	
-    	
-    	
-RELATED LINKS
-	
-    Online Version: http://dfch.biz/PS/Cumulus/Utilities/Set-KeyNameValue/ 	
-	
-	
-	
-	
+
+    System.Object
+    
+ALIASES
+
+    None
+    
+
+REMARKS
+
+    Get-Help cannot find the Help files for this cmdlet on this computer. It is displaying only partial help.
+        -- To download and install Help files for the module that includes this cmdlet, use Update-Help.
+        -- To view the Help topic for this cmdlet online, type: "Get-Help Set-CumulusKeyNameValue -Online" or 
+           go to http://dfch.biz/biz/dfch/PS/Cumulus/Utilities/Set-KeyNameValue/.
+
+
+
+
