@@ -82,8 +82,7 @@ PARAMETERS
         Accept wildcard characters?  false
         
     -ConvertFrom <String>
-        Specifies to return only values without header information. 
-        This parameter takes precendes over the 'Select' parameter.
+        Specifies to deserialize JSON payloads
         
         Required?                    false
         Position?                    named

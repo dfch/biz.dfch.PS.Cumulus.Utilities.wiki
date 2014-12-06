@@ -14,37 +14,41 @@ SYNTAX
     
 DESCRIPTION
 
-    Performs a login to a Cumulus server. This is the first Cmdlet to be executed and required for all other Cmdlets of this module. It creates service 
-    references to the routers of the application.
+    Performs a login to a Cumulus server. 
+    
+    This is the first Cmdlet to be executed and required for all other Cmdlets of this module. It creates service references to the routers of the application.
     
 
 PARAMETERS
 
     -ServerBaseUri <Uri>
-        [Optional] The ServerBaseUri such as 'https://cumulus/'. If you do not specify this value it is taken from the module configuration file.
+        [Optional] The ServerBaseUri such as 'https://cumulus/'. If you do not 
+        specify this value it is taken from the module configuration file.
         
         Required?                    false
         Position?                    1
-        Default value                $biz_dfch_PS_Cumulus_Utilities.ServerBaseUri
+        Default value                (Get-Variable -Name $MyInvocation.MyCommand.Module.PrivateData.MODULEVAR -ValueOnly).ServerBaseUri
         Accept pipeline input?       false
         Accept wildcard characters?  false
         
     -BaseUrl <String>
-        [Optional] The BaseUrl such as '/cumulus/'. If you do not specify this value it is taken from the module configuration file.
+        [Optional] The BaseUrl such as '/cumulus/'. If you do not specify this 
+        value it is taken from the module configuration file.
         
         Required?                    false
         Position?                    2
-        Default value                $biz_dfch_PS_Cumulus_Utilities.BaseUrl
+        Default value                (Get-Variable -Name $MyInvocation.MyCommand.Module.PrivateData.MODULEVAR -ValueOnly).BaseUrl
         Accept pipeline input?       false
         Accept wildcard characters?  false
         
     -Credential <Object>
-        Encrypted credentials as [System.Management.Automation.PSCredential] with which to perform login. Default is credential as specified in the module 
+        Encrypted credentials as [System.Management.Automation.PSCredential] with 
+        which to perform login. Default is credential as specified in the module 
         configuration file.
         
         Required?                    false
         Position?                    3
-        Default value                $biz_dfch_PS_Cumulus_Utilities.Credential
+        Default value                (Get-Variable -Name $MyInvocation.MyCommand.Module.PrivateData.MODULEVAR -ValueOnly).Credential
         Accept pipeline input?       false
         Accept wildcard characters?  false
         
@@ -78,10 +82,9 @@ NOTES
 EXAMPLE1
 
     
-    C:\PS>Perform a login to a Cumulus server with default credentials (current user) and against server defined within module configuration xml file.
+    C:\PS>$svc = Enter-Cumulus;
     
     
-    $svc = Enter-Cumulus;
     $svc
     
     Name            Value
@@ -90,6 +93,8 @@ EXAMPLE1
     SecurityData    CumulusWrapper.SecurityData.SecurityData
     Utilities       CumulusWrapper.Utilities.Utilities
     ApplicationData CumulusWrapper.ApplicationData.ApplicationData
+    
+    Perform a login to a Cumulus server with default credentials (current user) and against server defined within module configuration xml file.
     
     
     

@@ -25,7 +25,7 @@ DESCRIPTION
 PARAMETERS
 
     -Name <String>
-        Specifies the name of the file
+        Specifies the name of the entity
         
         Required?                    true
         Position?                    1
@@ -43,7 +43,7 @@ PARAMETERS
         Accept wildcard characters?  false
         
     -CreatedBy <String>
-        Filter by creation date
+        Filter by creator
         
         Required?                    false
         Position?                    3
@@ -52,7 +52,7 @@ PARAMETERS
         Accept wildcard characters?  false
         
     -ModifiedBy <String>
-        Filter by modification date
+        Filter by modifier
         
         Required?                    false
         Position?                    4
@@ -97,7 +97,7 @@ PARAMETERS
         Accept wildcard characters?  false
         
     -ExactName [<SwitchParameter>]
-        Specifies to perform an exact search on the given name
+        Specifies to perform case sensitive search on the given name
         
         Required?                    false
         Position?                    named
@@ -126,6 +126,12 @@ INPUTS
 OUTPUTS
 
     
+NOTES
+
+    
+    
+        See module manifest for required software versions and dependencies.
+    
 EXAMPLE1
 
     
@@ -141,6 +147,7 @@ EXAMPLE1
     
 RELATED LINKS
 
+    Online Version: http://dfch.biz/biz/dfch/PS/Cumulus/Utilities/Get-File/ 
 
 
 
