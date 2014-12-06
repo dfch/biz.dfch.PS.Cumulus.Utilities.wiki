@@ -118,59 +118,60 @@ Most of the Cmdlet have a common set of input parameters that can optionally be 
 
 ## FUNCTIONS
 
-[[EnterServer]] Performs a login to a Cumulus server.
+[[Enter-Server]] Performs a login to a Cumulus server.
 
-[[GetAnnouncement]] Retrieves one or more entities from the Announcement entity set.
+[[Get-Announcement]] Retrieves one or more entities from the Announcement entity set.
 
-[[GetAppCategory]] Retrieves one or more entities from the AppCategory entity set.
+[[Get-AppCategory]] Retrieves one or more entities from the AppCategory entity set.
 
-[[GetAppScreen]] Retrieves one or more entities from the AppScreen entity set.
+[[Get-AppScreen]] Retrieves one or more entities from the AppScreen entity set.
 
-[[GetAuditTrail]] Retrieves one or more entities from the AuditTrail entity set.
+[[Get-AuditTrail]] Retrieves one or more entities from the AuditTrail entity set.
 
-[[GetCommand]] Retrieves one or more entities from the Command entity set.
+[[Get-Command]] Retrieves one or more entities from the Command entity set.
 
-[[GetComputer]] Retrieves one or more entities from the Computer entity set.
+[[Get-Computer]] Retrieves one or more entities from the Computer entity set.
 
-[[GetCredential]] Gets a ManagementCredential from a Cumulus Server.
+[[Get-Credential]] Gets a ManagementCredential from a Cumulus Server.
 
-[[GetDispatchItem]] This Cmdlet assigns a Command or RequestItem to a caller and sets the state of the entity accordingly
+[[Get-DispatchItem]] This Cmdlet assigns a Command or RequestItem to a caller and sets the state of the entity accordingly
 
-[[GetFile]] Retrieves a file from the file store.
+[[Get-File]] Retrieves a file from the file store.
 
-[[GetHealthCheck]] Gets the Cumulus status and its connected subsystems.
+[[Get-HealthCheck]] Gets the Cumulus status and its connected subsystems.
 
-[[GetIaasGroup]] Retrieves one or more entities from the IaasGroup entity set.
+[[Get-IaasGroup]] Retrieves one or more entities from the IaasGroup entity set.
 
-[[GetKeyNameValue]] Retrieves keyed name/value pairs from the Cumulus server.
+[[Get-KeyNameValue]] Retrieves keyed name/value pairs from the Cumulus server.
 
-[[GetLockMutexInternal]] Retrieves one or more entities from the LockMutexInternal entity set.
+[[Get-LockMutexInternal]] Retrieves one or more entities from the LockMutexInternal entity set.
 
-[[GetManagementCredential]] Retrieves one or more entities from the ManagementCredential entity set.
+[[Get-ManagementCredential]] Retrieves one or more entities from the ManagementCredential entity set.
 
-[[GetManagementUri]] Retrieves one or more entities from the ManagementUri entity set.
+[[Get-ManagementUri]] Retrieves one or more entities from the ManagementUri entity set.
 
-[[GetRegion]] Retrieves one or more entities from the Region entity set.
+[[Get-Region]] Retrieves one or more entities from the Region entity set.
 
-[[GetRequestItem]] Retrieves one or more entities from the RequestItem entity set.
+[[Get-RequestItem]] Retrieves one or more entities from the RequestItem entity set.
 
-[[GetVlan]] Retrieves one or more entities from the Vlan entity set.
+[[Get-Vlan]] Retrieves one or more entities from the Vlan entity set.
 
-[[RemoveAddress]] Removes an address from the Cumulus database and any attached IPAM backends.
+[[Remove-Address]] Removes an address from the Cumulus database and any attached IPAM backends.
 
-[[RemoveFile]] Removes a file from the file store.
+[[Remove-File]] Removes a file from the file store.
 
-[[RemoveKeyNameValue]] Removes a KNV entry from the KNV store.
+[[Remove-KeyNameValue]] Removes a KNV entry from the KNV store.
 
-[[SetCommand]] This Cmdlet updates a Command entity.
+[[Set-Command]] This Cmdlet updates a Command entity.
 
-[[SetFile]] Sets or updates a file in the Cumulus file repository.
+[[Set-File]] Sets or updates a file in the Cumulus file repository.
 
-[[SetHealthCheck]] Updates a health check of creates a new entry.
+[[Set-HealthCheck]] Updates a health check of creates a new entry.
 
-[[SetIaasGroup]] Creates or updates an IaasGroup.
+[[Set-IaasGroup]] Creates or updates an IaasGroup.
 
-[[SetKeyNameValue]] Sets or creates a K/N/V entry in Cumulus.
+[[Set-KeyNameValue]] Sets or creates a K/N/V entry in Cumulus.
+
 
 ## OTHER FUNCTIONALITY
 
