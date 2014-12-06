@@ -118,34 +118,59 @@ Most of the Cmdlet have a common set of input parameters that can optionally be 
 
 ## FUNCTIONS
 
-[[Enter-Server]] Performs a login to a Cumulus server.
+[[EnterServer]] Performs a login to a Cumulus server.
 
-[[Get-Credential]] Retrieves a credential from the application ManagementCredentials with optional decryption of the password.
+[[GetAnnouncement]] Retrieves one or more entities from the Announcement entity set.
 
-[[Get-DispatchItem]] Retrieves a dispatch item in a synchronised manner and assigns it to the caller.
+[[GetAppCategory]] Retrieves one or more entities from the AppCategory entity set.
 
-[[Get-File]] Retrieves a file from the application file repository.
+[[GetAppScreen]] Retrieves one or more entities from the AppScreen entity set.
 
-[[Get-HealthCheck]] Gets a health check entry.
+[[GetAuditTrail]] Retrieves one or more entities from the AuditTrail entity set.
 
-[[Get-KeyNameValue]] Retrieves an existing knv entry with filter options for k, n and v.
+[[GetCommand]] Retrieves one or more entities from the Command entity set.
 
-[[Remove-File]] Removes a file from the application file repository.
+[[GetComputer]] Retrieves one or more entities from the Computer entity set.
 
-[[Remove-KeyNameValue]] Removes an existing knv entry.
+[[GetCredential]] Gets a ManagementCredential from a Cumulus Server.
 
-[[Set-File]] Creates or updates a file in the application file repository.
+[[GetDispatchItem]] This Cmdlet assigns a Command or RequestItem to a caller and sets the state of the entity accordingly
 
-[[Set-HealthCheck]] Sets the status of a health check entry.
+[[GetFile]] Retrieves a file from the file store.
 
-[[Set-IaasGroup]] Creates or updates an IaasGroup.
+[[GetHealthCheck]] Gets the Cumulus status and its connected subsystems.
 
-[[Set-KeyNameValue]] Creates or updates a new KNV entry.
+[[GetIaasGroup]] Retrieves one or more entities from the IaasGroup entity set.
 
-[[Set-Command]] This Cmdlet updates a Command entity.
+[[GetKeyNameValue]] Retrieves keyed name/value pairs from the Cumulus server.
 
-[[Remove-Address]] Removes an IP address from Cumulus and its backend systems.
+[[GetLockMutexInternal]] Retrieves one or more entities from the LockMutexInternal entity set.
 
+[[GetManagementCredential]] Retrieves one or more entities from the ManagementCredential entity set.
+
+[[GetManagementUri]] Retrieves one or more entities from the ManagementUri entity set.
+
+[[GetRegion]] Retrieves one or more entities from the Region entity set.
+
+[[GetRequestItem]] Retrieves one or more entities from the RequestItem entity set.
+
+[[GetVlan]] Retrieves one or more entities from the Vlan entity set.
+
+[[RemoveAddress]] Removes an address from the Cumulus database and any attached IPAM backends.
+
+[[RemoveFile]] Removes a file from the file store.
+
+[[RemoveKeyNameValue]] Removes a KNV entry from the KNV store.
+
+[[SetCommand]] This Cmdlet updates a Command entity.
+
+[[SetFile]] Sets or updates a file in the Cumulus file repository.
+
+[[SetHealthCheck]] Updates a health check of creates a new entry.
+
+[[SetIaasGroup]] Creates or updates an IaasGroup.
+
+[[SetKeyNameValue]] Sets or creates a K/N/V entry in Cumulus.
 
 ## OTHER FUNCTIONALITY
 
