@@ -110,6 +110,8 @@ Most of the Cmdlet have a common set of input parameters that can optionally be 
 
 [[CommonParameter-ListAvailable]] (for Get-* Cmdlets)
 
+[[CommonParameter-Select]] (for Get-* Cmdlets)
+
 ## ALIASES
 
 [[Connect-Cumulus|Enter-Server]] Performs a login to a Cumulus server.
