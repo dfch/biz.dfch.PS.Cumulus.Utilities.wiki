@@ -1,32 +1,215 @@
-For most entity types Cumulus does not provide a dedicated Cmdlet to remove entities. However, this is actually very simple to do, as the following lines illustrate:
-
-	PS > Import-Module biz.dfch.PS.Cumulus.Utilities
-	PS > $svc = Enter-Cumulus
-	PS > # instead of the previous commands, you could also just execute:
-	PS > # Import-Module biz.dfch.PS.Cumulus.Start
-	PS > $svc.ApplicationData.ManagementUris |? Name -eq 'ITT-ESXVC-001';
-	PS > $mu = $svc.ApplicationData.ManagementUris |? Name -eq 'ITT-ESXVC-001';
-	PS > $mu | Select -Property Name, Description, Created, Modified
-
-	Name          Description Created                     Modified
-	----          ----------- -------                     --------
-	ITT-ESXVC-001 myvCenter1  7/31/2014 4:39:33 PM +00:00 10/29/2014 5:22:38 PM +00:00
-
-	PS > $svc.ApplicationData.DeleteObject($mu);
-	PS > $r = $svc.ApplicationData.SaveChanges();
-	PS > $r.GetType()
-
-	IsPublic IsSerial Name                                     BaseType
-	-------- -------- ----                                     --------
-	True     False    DataServiceResponse                      System.Object
-
-	PS > $r.StatusCode
-	204
-
-1. You actually first have to grab the requested entity, sometimes there is a special "Get-Cmdlet" available for that, like [[Get-Credential]]
-1. You then "remove" the object via [DeleteObject](http://msdn.microsoft.com/en-us/library/system.data.services.client.dataservicecontext.deleteobject) from the local entity cache which you can manually view by issuing the following command:
-
-	```PS > $svc.ApplicationData.Entities```
-
-1. You then have to commit the changes to the Cumulus server, by executing [SaveChanges](http://msdn.microsoft.com/en-us/library/cc647016).
-1. Optionally you can inspect the result, usually a StatusCode of HTTP 204 is returned.
+	
+NAME
+	
+    Remove-Entity	
+    	
+SYNOPSIS
+	
+    Removes one or more entities from a Cumulus entity set.	
+    	
+SYNTAX
+	
+    Remove-Entity [-InputObject] <Object> [-Force] [-svc <Hashtable>] [-As <String>] [-WhatIf] [-Confirm] [<CommonParameters>]	
+    	
+    Remove-Entity [-Id] <Object> [-EntitySetName] <String> [[-Service] <String>] [-Force] [-svc <Hashtable>] [-As <String>] [-WhatIf] [-Confirm] 	
+    [<CommonParameters>]	
+    	
+    	
+DESCRIPTION
+	
+    Removes one or more entities from the Command entity set.	
+    	
+    You can retrieve one ore more entities from the entity set by specifying 	
+    Id, Name or other properties.	
+    	
+	
+PARAMETERS
+	
+    -Id <Object>	
+        Specifies the id of the entity to remove	
+        	
+        Required?                    true	
+        Position?                    1	
+        Default value                	
+        Accept pipeline input?       false	
+        Accept wildcard characters?  false	
+        	
+    -EntitySetName <String>	
+        Specifies the entity set name of the entity to remove	
+        	
+        Required?                    true	
+        Position?                    2	
+        Default value                	
+        Accept pipeline input?       false	
+        Accept wildcard characters?  false	
+        	
+    -Service <String>	
+        Specifies the service or container name of the entity to remove	
+        	
+        Required?                    false	
+        Position?                    3	
+        Default value                ApplicationData	
+        Accept pipeline input?       false	
+        Accept wildcard characters?  false	
+        	
+    -InputObject <Object>	
+        Specifies the entity to remove	
+        	
+        Required?                    true	
+        Position?                    1	
+        Default value                	
+        Accept pipeline input?       true (ByValue)	
+        Accept wildcard characters?  false	
+        	
+    -Force [<SwitchParameter>]	
+        Specifies the entity to remove	
+        	
+        Required?                    false	
+        Position?                    named	
+        Default value                False	
+        Accept pipeline input?       false	
+        Accept wildcard characters?  false	
+        	
+    -svc <Hashtable>	
+        Service reference to Cumulus	
+        	
+        Required?                    false	
+        Position?                    named	
+        Default value                (Get-Variable -Name $MyInvocation.MyCommand.Module.PrivateData.MODULEVAR -ValueOnly).Services	
+        Accept pipeline input?       false	
+        Accept wildcard characters?  false	
+        	
+    -As <String>	
+        Specifies the return format of the Cmdlet	
+        	
+        Required?                    false	
+        Position?                    named	
+        Default value                default	
+        Accept pipeline input?       false	
+        Accept wildcard characters?  false	
+        	
+    -WhatIf [<SwitchParameter>]	
+        	
+        Required?                    false	
+        Position?                    named	
+        Default value                	
+        Accept pipeline input?       false	
+        Accept wildcard characters?  false	
+        	
+    -Confirm [<SwitchParameter>]	
+        	
+        Required?                    false	
+        Position?                    named	
+        Default value                	
+        Accept pipeline input?       false	
+        Accept wildcard characters?  false	
+        	
+    <CommonParameters>	
+        This cmdlet supports the common parameters: Verbose, Debug,	
+        ErrorAction, ErrorVariable, WarningAction, WarningVariable,	
+        OutBuffer and OutVariable. For more information, see 	
+        about_CommonParameters (http://go.microsoft.com/fwlink/?LinkID=113216). 	
+    	
+INPUTS
+	
+    The Cmdlet can either remove entities by id or by object reference.	
+    See PARAMETERS section on possible inputs.	
+        	
+    	
+    	
+    	
+OUTPUTS
+	
+    default | json | json-pretty | xml | xml-pretty	
+        	
+    	
+    	
+    	
+NOTES
+	
+    	
+    	
+        See module manifest for required software versions and dependencies.	
+    	
+EXAMPLE1
+	
+    	
+    C:\PS>Remove-Entity $entity;	
+    	
+    	
+    Removes an entity.	
+    	
+    	
+    	
+    	
+    	
+EXAMPLE2
+	
+    	
+    C:\PS>Remove-Entity -Id 42 -EntitySetName Command -Confirm;	
+    	
+    	
+    Removes entity with Id 42 from entity set 'Commands' in the default Services 	
+    reference. Operation must be confirmed interactively	
+    	
+    	
+    	
+    	
+    	
+EXAMPLE3
+	
+    	
+    C:\PS>Remove-Entity -Id 42 -EntitySetName Command -Service ApplicationData;	
+    	
+    	
+    Removes entity with Id 42 from entity set 'Commands' in the 'ApplicationData' 	
+    Services reference.	
+    	
+    	
+    	
+    	
+    	
+EXAMPLE4
+	
+    	
+    C:\PS>Remove-Entity $entity -Force;	
+    	
+    	
+    Remove entity '$entity' even if the entity is in a state other than 'Unchanged'	
+    	
+    	
+    	
+    	
+    	
+EXAMPLE5
+	
+    	
+    C:\PS>$svc.ApplicationData.Commands |? Status -eq 'FAILED' | Remove-Entity -Confirm:$false;	
+    	
+    	
+    Retrieves all Commands with Status 'FAILED'.	
+    	
+    	
+    	
+    	
+    	
+EXAMPLE6
+	
+    	
+    C:\PS>Remove-Entity -Id 1,2,3,4 -EntitySetName Commands -Confirm:$false;	
+    	
+    	
+    Retrieves all Command entities with Id 1,2,3,4.	
+    	
+    	
+    	
+    	
+    	
+    	
+RELATED LINKS
+	
+    Online Version: http://dfch.biz/biz/dfch/PS/Cumulus/Utilities/Remove-Entity/ 	
+	
+	
+	
+	
