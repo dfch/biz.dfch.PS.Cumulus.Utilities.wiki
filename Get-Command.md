@@ -13,8 +13,8 @@ SYNTAX
     
     Get-CumulusCommand [[-Id] <Int32>] [-Select <String[]>] [-First <Int32>] [-svc <Hashtable>] [-As <String>] [-WhatIf] [-Confirm] [<CommonParameters>]
     
-    Get-CumulusCommand [[-Name] <String>] [-CreatedBy <String>] [-ModifiedBy <String>] [-Select <String[]>] [-ValueOnly] [-DefaultValue <Object>] 
-    [-ConvertFromJson] [-First <Int32>] [-svc <Hashtable>] [-As <String>] [-WhatIf] [-Confirm] [<CommonParameters>]
+    Get-CumulusCommand [[-Name] <String>] [-Status <String>] [-CreatedBy <String>] [-ModifiedBy <String>] [-Select <String[]>] [-ValueOnly] [-DefaultValue 
+    <Object>] [-ConvertFromJson] [-First <Int32>] [-svc <Hashtable>] [-As <String>] [-WhatIf] [-Confirm] [<CommonParameters>]
     
     
 DESCRIPTION
@@ -40,6 +40,15 @@ PARAMETERS
         
         Required?                    false
         Position?                    1
+        Default value                
+        Accept pipeline input?       false
+        Accept wildcard characters?  false
+        
+    -Status <String>
+        Filter by Status
+        
+        Required?                    false
+        Position?                    named
         Default value                
         Accept pipeline input?       false
         Accept wildcard characters?  false

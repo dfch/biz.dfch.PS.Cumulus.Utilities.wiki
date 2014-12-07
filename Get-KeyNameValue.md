@@ -22,6 +22,7 @@ DESCRIPTION
     
     The K/N/V store stores arbitrary data that can be selected by either key, name, value or a combination of both. Besides specifying a selection you can 
     furthermore define the order, the selected columns and the return format.
+    If you specify 'object' as output type then all filter options such as 'Select' are ignored.
     
 
 PARAMETERS
@@ -91,11 +92,6 @@ PARAMETERS
         Accept wildcard characters?  false
         
     -First <Int32>
-        [Parameter(Mandatory = $false)]
-        [Alias("Desc")]
-        [Switch] $Descending = $false
-        ,
-
         Limits the output to the specified number of entries
         
         Required?                    false
@@ -150,6 +146,7 @@ INPUTS
 
     You basically specify key, name and value to be retrieved. If one or more of these parameters are omitted all entities are returned that match these 
     criteria.
+    If you specify 'object' as output type then all filter options such as 'Select' are ignored.
         
     
     
@@ -400,6 +397,35 @@ EXAMPLE9
     
     This example shows how to decode JSON values while querying them from the KNV store.
     When the returned data is not JSON it returned unchanged
+    
+    
+    
+    
+    
+EXAMPLE10
+
+    
+    C:\PS>$r =  Get-KeyNameValue SCCM.OSDOperatingSystemType -as object ; $r.GetType()
+    
+    
+    IsPublic IsSerial Name         BaseType
+    -------- -------- ----         --------
+
+    True     False    KeyNameValue System.Object
+    PS > $r[0]
+    Id         : 125
+    Key        : SCCM.OSDOperatingSystemType
+    Name       : Windows 2008 R2 STD
+    Value      : 2008STDR2x64
+    CreatedBy  : SERVER1\Administrator
+    Created    : 8/16/2014 4:31:04 PM +00:00
+    ModifiedBy : SERVER1\Administrator
+    Modified   : 8/16/2014 4:31:04 PM +00:00
+    RowVersion : {0, 0, 0, 0...}
+    
+    In this example the KNV is returned as an object, so it could be piped to 
+    another Cmdlet like 'Remove-Entity'.
+    Specifying 'object' as a return format overrides options like 'Select'.
     
     
     
