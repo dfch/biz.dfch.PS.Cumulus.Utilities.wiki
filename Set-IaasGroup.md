@@ -26,6 +26,9 @@ DESCRIPTION
 
     Creates or updates an IaasGroup.
     
+    This Cmdlet is not a typical 'Set'-Cmdlet as it not just sets (or creates) 
+    the contents of an IaasGroup
+    
 
 PARAMETERS
 
@@ -84,7 +87,7 @@ PARAMETERS
         Accept wildcard characters?  false
         
     -Type <String>
-        The type of IaasGroup to create or update.
+        Specifies the IaasGroup type to set or update
         
         Required?                    false
         Position?                    named
@@ -93,7 +96,7 @@ PARAMETERS
         Accept wildcard characters?  false
         
     -Version <Int32>
-        The version of the IaasGroup Parameters for the given Type.
+        Specifies the IaasGroup version set or update
         
         Required?                    false
         Position?                    named
@@ -178,9 +181,7 @@ NOTES
 
     
     
-        Requires Powershell v3.
-        
-        Requires module 'biz.dfch.PS.System.Logging'.
+        See module manifest for dependencies and requirements.
     
 EXAMPLE1
 

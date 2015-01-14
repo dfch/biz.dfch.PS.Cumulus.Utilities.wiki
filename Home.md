@@ -122,6 +122,8 @@ Most of the Cmdlet have a common set of input parameters that can optionally be 
 
 [[Enter-Server]] Performs a login to a Cumulus server.
 
+[[Get-Address]] Retrieves one or more entities from the Address entity set.
+
 [[Get-Announcement]] Retrieves one or more entities from the Announcement entity set.
 
 [[Get-AppCategory]] Retrieves one or more entities from the AppCategory entity set.
@@ -173,6 +175,8 @@ Most of the Cmdlet have a common set of input parameters that can optionally be 
 [[Set-IaasGroup]] Creates or updates an IaasGroup.
 
 [[Set-KeyNameValue]] Sets or creates a K/N/V entry in Cumulus.
+
+[[New-Address]] Creates a new IP address.
 
 
 ## OTHER FUNCTIONALITY
